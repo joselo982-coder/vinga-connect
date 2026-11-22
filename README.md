@@ -9,13 +9,14 @@ Todo está en un único archivo, [`index.html`](index.html): HTML, CSS y JavaScr
 
 | Pestaña | Contenido |
 |---|---|
-| **Puls** | Clase de hoy según el horario (aula, asignatura y botón al mapa), salidas de Västtrafik desde Frihamnen, aviso del día, eventos con "Jag kommer", votaciones del consejo de clase y de escuela, historias de Instagram y muro con palabras *lättläst* y traducción |
+| **Inicio** | Dial de la semana con el aula y la clase (toca un día para ver su agenda), mazo deslizable “Importante” (aviso de la escuela, votación abierta, próximo evento) y el Tablón como hoja que se arrastra hacia arriba: anuncios agrupados por Hoy / Ayer / Antes, que se abren con palabras *lättläst* y traducción, y al final “Esta semana en Vinga” con eventos, votaciones y salidas de Västtrafik |
 | **Studier** | Ruta de estudios real (SFI B → C → D → SAS Grund → Gymnasienivå), asistencia, puntos, *Dagens svenska* con voz, ranking de compañeros de idiomas y enlaces a Classroom, Drive, SchoolSoft, Exam.net y Deltagarsidor |
 | **Chatt** | Fika-ruleta voluntaria, alumnos nuevos con botón de bienvenida, sugerencias Språkkompis, grupos y chats privados con solicitud previa, traducción por mensaje, frases rápidas en sueco, mensajes de voz, denunciar, bloquear y normas |
 | **Guide** | Plano interactivo de la planta 3, aviso de ausencia (Sjukanmälan/VAB), "Bra att veta", contacto de la escuela y guía de Gotemburgo con los logos oficiales |
 | **Profil** | Carné de estudiante con QR, "Sobre mí" (idiomas, intereses, privacidad), programa de padrinos, estudio de foto y avatar, e idiomas |
 
 **Además:**
+- **Respuesta táctil:** pulsación con rebote, transiciones, vibración y sonidos cortos (se pueden apagar en Ajustes). La práctica de frases de Estudios tiene efecto de acierto, racha y progreso.
 - **Ajustes:** notificaciones por tipo, tema, idioma, quién ve tu perfil, personas bloqueadas, descargar mis datos, política de privacidad, contacto y **borrar cuenta** (lo exigen App Store y Google Play).
 - **Centro de notificaciones:** la campana con el contador de no leídos. Cada aviso lleva a su sitio, y hay avisos tipo push cuando llega un mensaje.
 - **Bienvenida de primera vez:** 4 pasos para elegir idioma, presentar la app, indicar tus idiomas y dar permiso para las notificaciones.

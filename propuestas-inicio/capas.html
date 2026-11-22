@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EB6378">
+<title>Capas desplegables · prototipo</title>
+<style>
+/* Prototipo aparte (no es la app): tres formas de desplegar las capas del Inicio. */
+:root{
+ --pink:#EB6378;--gold:#F4B844;--teal:#3B8674;--cream:#FBF4E6;--night:#1F1E24;--muted:#6F6A73;
+ --lilac:#A7A3F0;--lilac-s:#ECEBFD;--pink-s:#FCE1E6;--gold-s:#FDEFC8;--teal-s:#DCEEE7;
+ --strip:56px;
+ --spring:cubic-bezier(.34,1.56,.64,1);
+}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1)}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",Roboto,system-ui,sans-serif;color:var(--night);background:#EED1DF;overflow:hidden;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:start}
+#app{position:fixed;inset:0;background:var(--teal);overflow:hidden}
+@media (min-width:600px){#app{inset:auto;left:50%;top:50%;width:390px;height:844px;transform:translate(-50%,-50%);border-radius:48px;box-shadow:0 0 0 9px #1F1E24,0 40px 80px -20px rgba(80,30,60,.45)}}
+#scroller{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+#scroller::-webkit-scrollbar{display:none}
+/* header */
+.hdr{background:var(--pink);padding:calc(env(safe-area-inset-top,0px) + 22px) 18px 40px;position:relative}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.hi{font-size:23px;font-weight:800}
+.dt{font-size:14px;opacity:.8}
+.av{width:46px;height:46px;border-radius:50%;background:#A3D7D6;display:grid;place-items:center;font-size:24px;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.modes{display:flex;gap:4px;margin-top:16px;padding:4px;border-radius:999px;background:rgba(31,30,36,.88)}
+.modes button{flex:1;text-align:center;color:rgba(255,255,255,.75);font-weight:800;font-size:13px;padding:9px 4px;border-radius:999px;transition:background .3s,color .3s}
+.modes button.on{background:#fff;color:var(--night)}
+.hint{margin-top:10px;font-size:13px;font-weight:700;color:var(--night);opacity:.85;min-height:18px}
+/* bands */
+.band{position:relative;margin-top:-28px;border-radius:34px 34px 0 0}
+.band.week{background:var(--cream);z-index:2}
+.band.feat{background:var(--gold);z-index:3}
+.band.board{background:var(--teal);color:#fff;z-index:4;min-height:60vh}
+.band.week::before{content:"";position:absolute;top:-10px;left:50%;width:44px;height:22px;margin-left:-22px;border-radius:12px;background:var(--cream)}
+.bh{display:flex;align-items:center;gap:10px;width:100%;height:var(--strip);padding:0 18px;border-radius:34px 34px 0 0;position:relative;z-index:2}
+.bh .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:rgba(255,255,255,.75);flex:none}
+.board .bh .ic{background:rgba(255,255,255,.2)}
+.bh b{font-size:19px;font-weight:800}
+.bh small{font-size:12.5px;font-weight:700;opacity:.75;margin-inline-start:auto;white-space:nowrap}
+.bh .chev{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.55);font-size:13px;transition:transform .45s var(--spring)}
+.board .bh .chev{background:rgba(255,255,255,.2)}
+.band.closed .bh .chev{transform:rotate(-90deg)}
+.bwrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s var(--spring)}
+.band.closed .bwrap{grid-template-rows:0fr}
+.bb{min-height:0;overflow:hidden}
+.pad{padding:4px 18px 44px}
+.board .pad{padding-bottom:40px}
+/* week content */
+.days{display:flex;gap:6px;margin-bottom:12px}
+.days span{flex:1;text-align:center;padding:8px 0;border-radius:16px;font-size:12px;font-weight:800;color:var(--muted);background:#fff}
+.days span b{display:block;font-size:18px;color:var(--night)}
+.days .on{background:var(--night);color:rgba(255,255,255,.7)}.days .on b{color:#fff}
+.stat{display:flex;gap:10px}
+.stat div{flex:1;display:flex;gap:10px;align-items:center;background:#fff;border-radius:22px;padding:10px}
+.stat .ic2{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--c);flex:none}
+.stat small{display:block;font-size:12px;color:var(--muted)}
+.stat strong{font-size:15px}
+/* featured */
+.circles{display:flex;justify-content:space-between}
+.circles div{width:74px;text-align:center;font-size:12.5px;font-weight:800}
+.circles i{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:26px;margin:0 auto 6px;background:var(--c,#fff);box-shadow:0 10px 18px -10px rgba(100,60,0,.6)}
+/* board list */
+.msg{display:flex;gap:12px;align-items:center;padding:12px;border-radius:20px;background:rgba(255,255,255,.12);margin-bottom:8px}
+.msg.new{background:#fff;color:var(--night)}
+.msg .a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;flex:none}
+.msg .t{flex:1;min-width:0}
+.msg .t b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg .t span{display:block;font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg time{font-size:12px;font-weight:800;opacity:.75}
+.msg .u{display:block;width:9px;height:9px;border-radius:50%;background:var(--pink);margin:5px 0 0 auto}
+.sub{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin:10px 4px 8px}
+/* ===== MODE 2: draggable sheet ===== */
+body.m2 #scroller{overflow:hidden}
+body.m2 .band.board{position:absolute;left:0;right:0;top:0;margin:0;will-change:transform;box-shadow:0 -18px 40px -18px rgba(0,0,0,.35);min-height:0}
+body.m2 .grab{display:flex}
+.grab{display:none;justify-content:center;padding-top:9px;height:18px;touch-action:none}
+.grab i{width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.55)}
+body.m2 .board .bh{height:46px;touch-action:none}
+body.m2 .board .chev{display:none}
+body.m2 .board .bb{overflow-y:auto;overscroll-behavior:contain;touch-action:none}
+body.m2 .board.full .bb{touch-action:pan-y}
+body.m2 .week .bb,body.m2 .feat .bb{overflow:hidden}
+body.m2 .bwrap{display:block}
+/* ===== MODE 3: headers stack as tabs while scrolling ===== */
+body.m3 .band{display:contents}                       /* headers become siblings so they can pile up */
+body.m3 .bh{position:sticky}
+body.m3 .week .bh{top:0;background:var(--cream);margin-top:-28px;z-index:5}
+body.m3 .feat .bh{top:var(--strip);background:var(--gold);z-index:6}
+body.m3 .board .bh{top:calc(var(--strip) * 2);background:var(--teal);z-index:7}
+body.m3 .week .bwrap{background:var(--cream)}
+body.m3 .feat .bwrap{background:var(--gold)}
+body.m3 .board .bwrap{background:var(--teal);min-height:70vh}
+body.m3 .bh{box-shadow:0 8px 14px -12px rgba(31,30,36,.5)}
+body.m3 .chev{display:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;background:var(--night);color:#fff;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;transition:opacity .25s,transform .45s var(--spring);z-index:50;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:600px){.toast{position:absolute}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="m2">
+<div id="app">
+ <div id="scroller">
+  <header class="hdr">
+   <div class="row"><div><div class="hi">Hola, José 👋</div><div class="dt">Prototipo · capas desplegables</div></div><span class="sp"></span><div class="av">🧑🏽</div></div>
+   <div class="modes" role="tablist" aria-label="Modo">
+    <button data-mode="1" role="tab">1 · Tocar</button><button data-mode="2" role="tab" class="on">2 · Arrastrar</button><button data-mode="3" role="tab">3 · Plegar</button>
+   </div>
+   <p class="hint" id="hint"></p>
+  </header>
+
+  <section class="band week" data-band="week">
+   <button class="bh" aria-expanded="true"><span class="ic">🗓️</span><b>Mi semana</b><small>Mar 24 · Sal 304</small><span class="chev">▾</span></button>
+   <div class="bwrap"><div class="bb"><div class="pad">
+    <div class="days"><span>Lun<b>23</b></span><span class="on">Mar<b>24</b></span><span>Mié<b>25</b></span><span>Jue<b>26</b></span><span>Vie<b>27</b></span></div>
+    <div class="stat"><div><span class="ic2" style="--c:var(--lilac-s)">📘</span><span><small>Ahora · Sueco</small><strong>Sal 304</strong></span></div><div><span class="ic2" style="--c:var(--gold-s)">☕</span><span><small>Después · 10:15</small><strong>Fika</strong></span></div></div>
+   </div></div></div>
+  </section>
+
+  <section class="band feat" data-band="feat">
+   <button class="bh" aria-expanded="true"><span class="ic">⭐</span><b>Destacados</b><small>4 nuevos</small><span class="chev">▾</span></button>
+   <div class="bwrap"><div class="bb"><div class="pad">
+    <div class="circles">
+     <div><i style="box-shadow:0 0 0 3px var(--gold),0 0 0 6px #fff">📢</i>Simulacro 10:15</div>
+     <div><i style="--c:var(--lilac)">🗣️</i>Frases del día</div>
+     <div><i>☕</i>Språkcafé jue</div>
+     <div><i style="--c:var(--pink)">🗳️</i>Vota</div>
+    </div>
+   </div></div></div>
+  </section>
+
+  <section class="band board" data-band="board" id="sheet">
+   <div class="grab" aria-hidden="true"><i></i></div>
+   <button class="bh" aria-expanded="false" id="boardHead"><span class="ic">📋</span><b>Tablón</b><small id="boardInfo">12 anuncios · 3 nuevos</small><span class="chev">▾</span></button>
+   <div class="bwrap"><div class="bb" id="list"><div class="pad" id="listPad"></div></div></div>
+  </section>
+ </div>
+ <div class="toast" id="toast"></div>
+</div>
+
+<script>
+'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var tick=function(ms){try{if(navigator.vibrate)navigator.vibrate(ms||8)}catch(e){}};
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},1800)}
+
+/* ---- demo announcements (12, so the list is long) ---- */
+var POSTS=[
+ ['AL','#3B8674','Visita a la biblioteca mañana','Anna Lindqvist · Nos vemos en la entrada 08:45','08:12',1],
+ ['AK','#A8700F','Språkcafé el jueves a las 15','Ahmad Karimi · Fika y práctica de pronunciación','09:30',1],
+ ['IG','#DD2A7B','¡Qué día de otoño en Frihamnen! 🍂','@vingafolkhogskola · Próxima semana: Universeum','10:05',1],
+ ['MJ','#EB6378','Ropa de invierno para niños, gratis','Maria Johansson · Escríbeme si te interesa','11:20',0],
+ ['ES','#003861','Läxhjälp los miércoles 13–15','Erik Svensson · Sal 305, trae tus preguntas','12:45',0],
+ ['YH','#7B5EA7','Busco un språkkompis','Yusuf Haddad · Puedo ayudarte con el árabe','13:10',0],
+ ['SY','#3B8674','Horario de SYV esta semana','Orientación · Martes y jueves 13–15','Ayer',0],
+ ['BI','#A8700F','Nuevos libros fáciles en sueco','Biblioteca · Estantería Lättläst','Ayer',0],
+ ['FO','#EB6378','Fútbol el viernes 15:00','Erik · Frihamnen, trae calzado deportivo','Ayer',0],
+ ['KR','#003861','Consejo de clase: elige el tema','Klassråd · Vota antes del viernes','Lun',0],
+ ['LU','#7B5EA7','Ensayo de Lucia','Música · Matsalen, 09:30','Lun',0],
+ ['IT','#DD2A7B','Profiltid IT: hacemos una app','Profiltid · Sal 306 los jueves','Lun',0]
+];
+$('#listPad').innerHTML='<p class="sub">Nuevos · 3</p>'+POSTS.map(function(p,i){return (i===3?'<p class="sub">Anteriores</p>':'')+'<div class="msg'+(p[5]?' new':'')+'"><span class="a" style="background:'+p[1]+'">'+p[0]+'</span><div class="t"><b>'+p[2]+'</b><span>'+p[3]+'</span></div><div><time>'+p[4]+'</time>'+(p[5]?'<span class="u"></span>':'')+'</div></div>'}).join('');
+
+/* ================= MODE 1: tap to expand (accordion, one big section at a time) ================= */
+function m1Toggle(band){
+ var b=$('.band.'+band),open=b.classList.contains('closed');
+ if(band==='board'&&open){['week','feat'].forEach(function(k){setClosed(k,true)})}   // opening the board folds the rest into strips
+ if(band!=='board'&&open){setClosed('board',true)}
+ setClosed(band,!open);tick(open?12:6);
+ if(band==='board'&&open)setTimeout(function(){$('.band.board').scrollIntoView({behavior:'smooth',block:'start'})},60);
+}
+function setClosed(k,c){var b=$('.band.'+k);b.classList.toggle('closed',c);b.querySelector('.bh').setAttribute('aria-expanded',!c)}
+
+/* ================= MODE 2: board is a sheet dragged up/down; upper bands shrink into strips ================= */
+var S={T:0,v:0,raf:0,snaps:[],geo:null,drag:null};
+function geo(){
+ var app=$('#app'),H=app.clientHeight,hdr=$('.hdr').offsetHeight,strip=56;
+ var wk=$('.week .pad').offsetHeight,ft=$('.feat .pad').offsetHeight;
+ var full=hdr-28+strip*2-6,peek=Math.max(H-150,full+120),half=Math.round((full+peek)/2);
+ S.geo={H:H,hdr:hdr,strip:strip,wk:wk,ft:ft,full:full,peek:peek,half:half};S.snaps=[full,half,peek];
+ var sh=$('#sheet');sh.style.height=(H-full)+'px';$('#list').style.height=(H-full-64)+'px';
+}
+function layout(T){
+ var g=S.geo;S.T=T;
+ $('#sheet').style.transform='translateY('+T+'px)';
+ /* how much room is left above the sheet decides how tall the two upper bands can be */
+ var room=T+30-(g.hdr-28)-g.strip*2,f=Math.max(0,Math.min(1,room/(g.wk+g.ft)));
+ $('.week .bb').style.height=Math.round(g.wk*f)+'px';$('.feat .bb').style.height=Math.round(g.ft*f)+'px';
+ var full=Math.abs(T-g.full)<2;$('#sheet').classList.toggle('full',full);
+ $('#boardHead').setAttribute('aria-expanded',T<g.peek-2);
+}
+function springTo(target,v0){
+ cancelAnimationFrame(S.raf);var x=S.T,v=v0||0,k=380,c=30,last=performance.now();
+ (function step(now){
+  var dt=Math.min(.032,(now-last)/1000);last=now;
+  var a=-k*(x-target)-c*v;v+=a*dt;x+=v*dt;
+  if(Math.abs(x-target)<.4&&Math.abs(v)<8){layout(target);return}
+  layout(x);S.raf=requestAnimationFrame(step);
+ })(last);
+}
+function snapTo(i,v0){var t=S.snaps[i];if(i===2)$('#list').scrollTo({top:0,behavior:'smooth'});if(Math.abs(t-S.T)>4)tick(10);springTo(t,v0);hint2(i)}
+function hint2(i){$('#hint').textContent=['Tablón abierto · tira de “Mi semana” o “Destacados” para volver','A media pantalla · sigue subiendo o baja el Tablón','Arrastra el Tablón hacia arriba ↑'][i]}
+function nearest(T,v){var proj=T+v*.18,best=0;S.snaps.forEach(function(s,i){if(Math.abs(s-proj)<Math.abs(S.snaps[best]-proj))best=i});return best}
+var sheet=$('#sheet');
+sheet.addEventListener('pointerdown',function(e){
+ if(!document.body.classList.contains('m2'))return;
+ var onList=e.target.closest('#list'),isFull=sheet.classList.contains('full');
+ if(onList&&isFull)return;                                       // at full height the list scrolls normally
+ cancelAnimationFrame(S.raf);
+ S.drag={y0:e.clientY,T0:S.T,lastY:e.clientY,lastT:performance.now(),v:0,moved:false,id:e.pointerId};
+ try{sheet.setPointerCapture(e.pointerId)}catch(err){}
+});
+sheet.addEventListener('pointermove',function(e){
+ var d=S.drag;if(!d||e.pointerId!==d.id)return;
+ var dy=e.clientY-d.y0;if(Math.abs(dy)>4)d.moved=true;
+ var g=S.geo,T=d.T0+dy;
+ if(T<g.full)T=g.full-(g.full-T)*.3;                             // rubber band past the ends
+ if(T>g.peek)T=g.peek+(T-g.peek)*.3;
+ var now=performance.now();d.v=(e.clientY-d.lastY)/Math.max(1,now-d.lastT)*1000;d.lastY=e.clientY;d.lastT=now;
+ layout(T);
+});
+function endDrag(e){
+ var d=S.drag;if(!d||(e&&e.pointerId!==d.id))return;S.drag=null;
+ if(!d.moved){                                                    // a tap cycles peek → half → full → peek
+  var i=S.snaps.indexOf(S.T);i=i===2?1:(i===1?0:2);if(S.snaps.indexOf(S.T)<0)i=nearest(S.T,0);snapTo(i);return}
+ snapTo(nearest(S.T,d.v),d.v);
+}
+sheet.addEventListener('pointerup',endDrag);sheet.addEventListener('pointercancel',endDrag);
+
+/* ================= MODE 3: sticky headers pile up like folder tabs while you scroll ================= */
+function m3Jump(band){
+ var sc=$('#scroller'),w=$('.band.'+band+' .bwrap'),idx={week:0,feat:1,board:2}[band];
+ sc.scrollTo({top:w.offsetTop-(idx+1)*56+2,behavior:'smooth'});tick(6);
+}
+
+/* ================= header taps & mode switch ================= */
+$$('.bh').forEach(function(h){h.addEventListener('click',function(){
+ var band=h.closest('.band').getAttribute('data-band'),m=mode;
+ if(m===1)m1Toggle(band);
+ else if(m===3)m3Jump(band);
+ else if(m===2&&band!=='board'){snapTo(2)}                         // tapping a folded strip lowers the sheet again
+})});
+var mode=2;
+function setMode(m){
+ mode=m;document.body.className='m'+m;
+ $$('.modes button').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-mode')===m)});
+ var sc=$('#scroller');sc.scrollTop=0;cancelAnimationFrame(S.raf);
+ $$('.bb').forEach(function(b){b.style.height=''});$('#sheet').style.transform='';$('#sheet').style.height='';$('#list').style.height='';
+ $$('.band').forEach(function(b){b.classList.remove('closed','full')});
+ if(m===1){setClosed('board',true);$('#hint').textContent='Toca el título de una capa para abrirla o cerrarla'}
+ if(m===2){requestAnimationFrame(function(){geo();layout(S.geo.peek);hint2(2)})}
+ if(m===3){$('#hint').textContent='Desplázate hacia abajo: los títulos se apilan arriba'}
+}
+$$('.modes button').forEach(function(b){b.addEventListener('click',function(){setMode(+b.getAttribute('data-mode'));tick(8);toast(b.textContent)})});
+window.addEventListener('resize',function(){if(mode===2){var i=nearest(S.T,0);geo();layout(S.snaps[i])}});
+setMode(2);
+</script>
+</body>
+</html>

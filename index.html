@@ -1197,8 +1197,6 @@ html[data-theme=dark] .dk-a button.p{background:#F2F0F7;color:#1F1E24}
             <a href="https://www.linkedin.com/company/vinga-folkh%C3%B6gskola/" target="_blank" rel="noopener noreferrer"><svg class="sl" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><rect x="5.3" y="9.4" width="2.9" height="9.3" fill="#fff"/><circle cx="6.75" cy="6.5" r="1.7" fill="#fff"/><path fill="#fff" d="M10.6 9.4h2.78v1.27h.04c.39-.73 1.33-1.5 2.74-1.5 2.93 0 3.47 1.93 3.47 4.44v5.09h-2.9v-4.51c0-1.08-.02-2.46-1.5-2.46-1.5 0-1.73 1.17-1.73 2.38v4.59h-2.9z"/></svg><span>LinkedIn</span></a>
           </div>
         </div>
-        <div class="sec"><h3 data-i18n="survival"></h3></div>
-        <div class="list" id="guideCards"></div>
       </div>
 
       <!-- PROFIL -->
@@ -1954,7 +1952,7 @@ function renderGuide(){
  });
  $('#plan').innerHTML=s+'</svg>';
  renderRoom();
- $('#guideCards').innerHTML=GUIDE.map(function(g){return '<div class="gc"><span class="gi logo gi-'+g.k+'" style="background:'+g.bg+'">'+LOGOS[g.k]+'</span><div><b dir="ltr" style="text-align:start">'+g.n+'</b><p>'+esc(t('g_'+g.k))+'</p><a href="'+g.u+'" target="_blank" rel="noopener noreferrer">'+t('open')+' <span aria-hidden="true">↗</span></a></div></div>'}).join('');
+ if($('#guideCards'))$('#guideCards').innerHTML=GUIDE.map(function(g){return '<div class="gc"><span class="gi logo gi-'+g.k+'" style="background:'+g.bg+'">'+LOGOS[g.k]+'</span><div><b dir="ltr" style="text-align:start">'+g.n+'</b><p>'+esc(t('g_'+g.k))+'</p><a href="'+g.u+'" target="_blank" rel="noopener noreferrer">'+t('open')+' <span aria-hidden="true">↗</span></a></div></div>'}).join('');
 }
 function renderRoom(){
  var my=myRoom(),legend='<div class="legend" style="margin-top:8px"><span>📍 '+t('you_here')+'</span><span><i class="star">★</i> '+t('your_class')+'</span></div>';

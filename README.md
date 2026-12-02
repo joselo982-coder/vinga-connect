@@ -12,7 +12,7 @@ Todo está en un único archivo, [`index.html`](index.html): HTML, CSS y JavaScr
 | **Inicio** | Dial de la semana con el aula y la clase (toca un día para ver su agenda), mazo deslizable “Importante” (aviso de la escuela, votación abierta, próximo evento) y el Tablón como hoja que se arrastra hacia arriba: anuncios agrupados por Hoy / Ayer / Antes, que se abren con palabras *lättläst* y traducción, y al final “Esta semana en Vinga” con eventos, votaciones y salidas de Västtrafik |
 | **Studier** | Ruta de estudios real (SFI B → C → D → SAS Grund → Gymnasienivå), asistencia, puntos, *Dagens svenska* con voz, ranking de compañeros de idiomas y enlaces a Classroom, Drive, SchoolSoft, Exam.net y Deltagarsidor |
 | **Chatt** | Fika-ruleta voluntaria, alumnos nuevos con botón de bienvenida, sugerencias Språkkompis, grupos y chats privados con solicitud previa, traducción por mensaje, frases rápidas en sueco, mensajes de voz, denunciar, bloquear y normas |
-| **Guide** | Plano interactivo de la planta 3, aviso de ausencia (Sjukanmälan/VAB), "Bra att veta", contacto de la escuela y guía de Gotemburgo con los logos oficiales |
+| **Guide** | Plano interactivo de la planta 3, aviso de ausencia (Sjukanmälan/VAB), "Bra att veta" y contacto de la escuela |
 | **Profil** | Carné de estudiante con QR, "Sobre mí" (idiomas, intereses, privacidad), programa de padrinos, estudio de foto y avatar, e idiomas |
 
 **Además:**
